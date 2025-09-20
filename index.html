@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Rádio Jucap Hits</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" sizes="192x192" href="icons/icon-192.png">
+  <meta name="theme-color" content="#141e30">
+  <style>
+    body {font-family:"Segoe UI",Arial,sans-serif;background:linear-gradient(135deg,#141e30,#243b55);color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+    .player {background:rgba(0,0,0,0.4);backdrop-filter:blur(6px);padding:25px;border-radius:20px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,0.5);width:320px;}
+    .cover {width:100%;height:180px;border-radius:15px;background:url("icons/icon-512.png") center/cover no-repeat;margin-bottom:15px;}
+    h2 {margin:10px 0;font-size:1.3em;color:#ffda79;}
+    #song {font-size:1em;margin-bottom:20px;font-style:italic;}
+    .controls {display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:15px;}
+    button {background:#ffda79;border:none;border-radius:50%;width:65px;height:65px;font-size:28px;cursor:pointer;transition:transform 0.2s ease,background 0.2s;}
+    button:hover {transform:scale(1.1);background:#ffe69a;}
+  </style>
+
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon-180x180.png">
+<link rel="apple-touch-icon" sizes="152x152" href="apple-touch-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="120x120" href="apple-touch-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="76x76" href="apple-touch-icon-76x76.png">
+
+<link rel="apple-touch-startup-image" href="splash-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3)">
+<link rel="apple-touch-startup-image" href="splash-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2)">
+<link rel="apple-touch-startup-image" href="splash-dark-640x1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-750x1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1242x2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1125x2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-828x1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1242x2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1080x2340.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1170x2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1284x2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1536x2048.png" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1668x2224.png" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-1668x2388.png" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+<link rel="apple-touch-startup-image" href="splash-dark-2048x2732.png" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (prefers-color-scheme: dark)">
+</head>
+<body>
+  <div class="player">
+    <div class="cover"></div>
+    <h2>🎶 Rádio Jucap Hits</h2>
+    <p id="song">Carregando música...</p>
+    <div class="controls">
+      <button id="playPause">▶</button>
+    </div>
+    <audio id="player" preload="none" crossorigin="anonymous">
+      <source src="http://35.168.112.252:8000/radio.mp3" type="audio/mpeg">
+    </audio>
+  </div>
+  <script>
+    const audio=document.getElementById("player");
+    const btn=document.getElementById("playPause");
+    const song=document.getElementById("song");
+    let lastTitle="";
+
+    btn.addEventListener("click",()=>{
+      if(audio.paused){
+        audio.play();
+        btn.textContent="⏸";
+      }else{
+        audio.pause();
+        btn.textContent="▶";
+      }
+    });
+
+    // Media Session API
+    if("mediaSession" in navigator){
+      navigator.mediaSession.setActionHandler("play",()=>{
+        audio.play();
+        btn.textContent="⏸";
+      });
+      navigator.mediaSession.setActionHandler("pause",()=>{
+        audio.pause();
+        btn.textContent="▶";
+      });
+    }
+
+    // Buscar metadados Icecast
+    async function fetchMetadata(){
+      try{
+        const res=await fetch("http://35.168.112.252/status-json.xsl");
+        const data=await res.json();
+        let source=data.icestats.source;
+        if(Array.isArray(source))source=source[0];
+        if(source&&source.title){
+          const currentTitle=source.title;
+          song.textContent=currentTitle;
+
+          if("mediaSession" in navigator){
+            navigator.mediaSession.metadata=new MediaMetadata({
+              title: currentTitle,
+              artist: "Rádio Jucap Hits",
+              album: "Ao Vivo",
+              artwork:[
+                {src:"icons/icon-192.png",sizes:"192x192",type:"image/png"},
+                {src:"icons/icon-512.png",sizes:"512x512",type:"image/png"}
+              ]
+            });
+          }
+        }
+      }catch(e){
+        console.error("Erro ao buscar metadados:",e);
+      }
+    }
+
+    setInterval(fetchMetadata,10000);
+    fetchMetadata();
+
+    // Service Worker
+    if("serviceWorker"in navigator){
+      navigator.serviceWorker.register("service-worker.js")
+      .then(()=>console.log("✅ Service Worker registrado"))
+      .catch(err=>console.error("Erro SW:",err));
+    }
+  </script>
+</body>
+</html>
